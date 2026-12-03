@@ -841,7 +841,10 @@
                 });
                 
                 this.els.btnCloseAuth.addEventListener('click', () => this.closeModal(this.els.modalAuth, this.els.authContainer));
-                this.els.btnCloseDash.addEventListener('click', () => this.closeModal(this.els.modalDash, this.els.dashContainer));
+                this.els.btnCloseDash.addEventListener('click', () => {
+                    this.stopDashboardSimulation();
+                    this.closeModal(this.els.modalDash, this.els.dashContainer);
+                });
                 
                 this.els.btnSair.addEventListener('click', () => { 
                     this.db.logout(); 
