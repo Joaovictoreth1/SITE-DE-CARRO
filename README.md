@@ -3,7 +3,7 @@
 MotorNews é um arquivo independente sobre o Honda S2000. O simulador usa
 valores locais e não recebe dados de um veículo nem exige uma conta.
 O registro opcional em nuvem usa Firebase Authentication e Firestore. A SDK
-é carregada ao enviar o formulário de acesso, não ao abrir a página ou usar
+é carregada ao abrir o painel de acesso, não ao abrir a página ou usar
 o simulador. Não envie credenciais ou dados pessoais reais.
 
 ```sh

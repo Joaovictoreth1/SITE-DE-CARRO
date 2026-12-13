@@ -86,7 +86,10 @@ document.querySelector('[data-open-simulator]').addEventListener('click', () => 
   stopSimulation();
   simulator.showModal();
 });
-document.querySelector('[data-open-account]').addEventListener('click', () => account.showModal());
+document.querySelector('[data-open-account]').addEventListener('click', () => {
+  account.showModal();
+  getCloud().catch(() => {});
+});
 document.querySelector('.terminal-actions').hidden = false;
 
 const authForm = document.querySelector('#auth-form');
@@ -105,6 +108,9 @@ function getCloud() {
       accountEmail.textContent = signedIn ? 'Sessão de teste: ' + user.email : '';
     });
     return cloud;
+  }).catch(error => {
+    cloudPromise = undefined;
+    throw error;
   });
   return cloudPromise;
 }
