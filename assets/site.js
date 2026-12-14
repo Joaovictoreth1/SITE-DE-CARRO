@@ -1,3 +1,5 @@
+import { sample } from './lab-model.js';
+
 const mobileMenu = document.querySelector('.mobile-menu');
 const menuToggle = mobileMenu.querySelector('summary');
 const header = document.querySelector('.site-header');
@@ -62,8 +64,7 @@ function stopSimulation() {
 }
 
 function updateSimulation() {
-  const rpm = 1000 + Math.floor(Math.random() * 8001);
-  const temperature = 80 + Math.floor(Math.random() * 31);
+  const { rpm, temperature } = sample();
   document.querySelector('#rpm').textContent = numberFormat.format(rpm);
   document.querySelector('#rpm-meter').value = rpm;
   document.querySelector('#temperature').textContent = temperature;

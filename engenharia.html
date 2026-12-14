@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a estrutura e a dinâmica do Honda S2000 em um esquema do MotorNews.">
+  <meta name="theme-color" content="#101013">
+  <title>Esquema de engenharia — MotorNews</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/chassis.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/chassis.js"></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip">Pular para o conteúdo</a>
+  <header class="wrap page-header">
+    <a class="brand" href="s2k_engineering_terminal.html"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
+    <nav class="page-nav" aria-label="Navegação de engenharia">
+      <a href="s2k_engineering_terminal.html#engineering">Capítulo de engenharia</a>
+      <a href="especificacoes.html#plataforma">Ficha da plataforma</a>
+      <a href="laboratorio.html">Laboratório</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap page-content" tabindex="-1">
+    <header class="page-lead">
+      <p class="label accent">Engenharia / Camadas</p>
+      <h1>O que há sob a carroceria.</h1>
+      <p>Um mapa de leitura do chassi. O desenho separa os pontos descritos no arquivo e não reproduz medidas ou geometria de fábrica.</p>
+    </header>
+    <section class="panel chassis-board" data-explorer aria-labelledby="diagram-title">
+      <h2 id="diagram-title">Esquema da plataforma AP.</h2>
+      <figure>
+        <svg viewBox="0 0 480 240" role="img" aria-labelledby="plan-title plan-desc">
+          <title id="plan-title">Esquema conceitual da plataforma AP</title>
+          <desc id="plan-desc">Vista esquemática de cima, com a dianteira à esquerda. Um X indica o túnel central, quatro pares de traços indicam a suspensão, dois campos representam a distribuição e um círculo marca o diferencial traseiro. A descrição completa está logo abaixo.</desc>
+          <path class="diagram-grid" d="M24 120H456M240 28V212"/>
+          <path class="diagram-outline" d="M70 70Q53 70 53 91V149Q53 170 70 170H410Q427 170 427 149V91Q427 70 410 70Z"/>
+          <g class="diagram-layer" data-drawing="estrutura">
+            <path d="M161 82L245 129L318 159M161 159L246 111L318 82M148 120H330"/>
+          </g>
+          <g class="diagram-layer" data-drawing="suspensao">
+            <path d="M82 68V47H103V68M82 171V193H103V171M377 68V47H398V68M377 171V193H398V171M76 91L111 78M76 149L111 162M369 78L405 91M369 162L405 149"/>
+          </g>
+          <g class="diagram-layer" data-drawing="distribuicao">
+            <path d="M65 217H222M258 217H415M222 212V222M258 212V222"/>
+            <text class="diagram-label" x="125" y="208">50</text>
+            <text class="diagram-label" x="335" y="208">50</text>
+          </g>
+          <g class="diagram-layer" data-drawing="torsen">
+            <path d="M388 88V152"/>
+            <circle cx="388" cy="120" r="14"/>
+          </g>
+        </svg>
+        <figcaption><span>Dianteira à esquerda</span><span>Ilustração sem escala</span></figcaption>
+      </figure>
+      <div class="layer-controls" data-layer-controls hidden>
+        <div class="actions" role="group" aria-label="Camadas do esquema">
+          <button type="button" class="button" data-component="estrutura" aria-pressed="false">Estrutura</button>
+          <button type="button" class="button" data-component="suspensao" aria-pressed="false">Suspensão</button>
+          <button type="button" class="button" data-component="distribuicao" aria-pressed="false">Distribuição</button>
+          <button type="button" class="button" data-component="torsen" aria-pressed="false">Diferencial</button>
+        </div>
+        <p role="status" data-layer-status></p>
+        <div class="actions">
+          <button type="button" class="button" data-layer-reset>Limpar destaques</button>
+          <button type="button" class="button" data-layer-share>Selecionar endereço desta vista</button>
+        </div>
+        <input type="url" aria-label="Endereço da vista atual" data-layer-output readonly hidden>
+      </div>
+    </section>
+    <div class="chassis-notes">
+      <article class="panel" id="estrutura">
+        <p class="label accent">01 / Estrutura central</p>
+        <h2>X-Bone.</h2>
+        <p>O túnel central alto e rígido compensa a falta de um teto fixo e dá à suspensão uma base para trabalhar.</p>
+      </article>
+      <article class="panel" id="suspensao">
+        <p class="label accent">02 / Suspensão independente</p>
+        <h2>Braços sobrepostos.</h2>
+        <p>O dossiê descreve a suspensão independente de braços sobrepostos e a revisão da suspensão traseira no AP2.</p>
+        <a href="comparativo.html">Comparar as duas gerações</a>
+      </article>
+      <article class="panel" id="distribuicao">
+        <p class="label accent">03 / Distribuição de peso</p>
+        <h2>50:50.</h2>
+        <p>É a proporção indicada no capítulo do S2000 de produção. Não confundir com a proporção-alvo do manifesto elétrico.</p>
+        <a href="especificacoes.html#fev">Ler as metas do manifesto</a>
+      </article>
+      <article class="panel" id="torsen">
+        <p class="label accent">04 / Tração traseira</p>
+        <h2>Torsen.</h2>
+        <p>O arquivo identifica o diferencial de deslizamento limitado como parte do conjunto de tração traseira.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>MotorNews / Esquema editorial</p>
+      <a href="s2k_engineering_terminal.html">Voltar ao dossiê</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+.lab-workbench:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.lab-workbench > :last-child {
+  grid-column: 1 / -1;
+}
+.lab-controls {
+  margin-top: 1rem;
+}
+.lab-controls .button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.lab-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.lab-values > div {
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.lab-values dt {
+  color: var(--muted);
+}
+.lab-values dd {
+  color: var(--red);
+  font: 760 clamp(.9rem, 2.6vw, 1.4rem)/1.35 var(--mono);
+}
+.lab-plot {
+  overflow: hidden;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--paper);
+}
+.lab-plot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem;
+  color: var(--muted);
+}
+.lab-plot svg {
+  display: block;
+  width: 100%;
+  max-height: 16rem;
+  fill: none;
+}
+.lab-grid {
+  stroke: var(--line);
+}
+.lab-trace {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.lab-last {
+  fill: var(--red);
+}
+.lab-last[hidden] {
+  display: none;
+}
+@media (max-width: 48rem) {
+  .lab-workbench:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MotorNews: arquivo independente do Honda S2000, com as gerações AP1 e AP2, engenharia do chassi e um painel de telemetria simulada.">
-  <meta name="theme-color" content="#f9f5e9">
+  <meta name="theme-color" content="#101013">
   <title>Honda S2000 — MotorNews</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
   <script type="module" src="assets/site.js"></script>
+  <script type="module" src="assets/exhibit.js"></script>
 </head>
 <body>
   <a href="#conteudo" class="skip">Pular para o conteúdo</a>
@@ -34,13 +38,25 @@
         <p class="label">Arquivo independente · 1999–2009</p>
       </div>
       <div class="hero-title">
-        <h1 id="hero-title">Honda <span>S2000.</span></h1>
+        <h1 id="hero-title"><span class="title-line"><span>Honda</span></span> <span class="title-line"><span>S2000.</span></span></h1>
         <div><p class="label accent">Celeritas Levitas</p><p>Um tributo à engenharia, ao design e à cultura de um roadster analógico.</p></div>
       </div>
-      <figure class="hero-plate">
-        <img src="assets/roadster.svg" width="800" height="330" alt="Ilustração em perfil de um roadster vermelho inspirado no Honda S2000" fetchpriority="high">
-        <figcaption class="label"><span>Fig. 01 / Perfil ilustrativo</span><span>Plataforma AP</span></figcaption>
+      <figure class="hero-plate" aria-describedby="exhibit-caption">
+        <div class="exhibit-stage">
+          <img src="assets/roadster.svg" width="800" height="330" alt="Ilustração em perfil de um roadster vermelho inspirado no Honda S2000" fetchpriority="high">
+          <div class="exhibit-view" hidden aria-hidden="true"></div>
+        </div>
+        <figcaption class="label" id="exhibit-caption"><span>Fig. 01 / Representação ilustrativa, sem escala</span><span>Plataforma AP</span></figcaption>
       </figure>
+      <div class="exhibit-tools" hidden>
+        <button type="button" class="button" data-exhibit-toggle aria-pressed="false">Modelo 3D</button>
+        <div class="exhibit-angles" hidden role="group" aria-label="Ângulo do modelo">
+          <button type="button" class="button" data-angle="front" aria-pressed="false">Frente</button>
+          <button type="button" class="button" data-angle="profile" aria-pressed="false">Perfil</button>
+          <button type="button" class="button" data-angle="rear" aria-pressed="false">Traseira</button>
+        </div>
+        <p role="status" data-exhibit-status></p>
+      </div>
       <div class="hero-bottom"><a href="#history" class="button primary">Explorar o arquivo <span aria-hidden="true">↓</span></a><span class="label">Motor aspirado / Câmbio manual / Tração traseira</span></div>
     </section>
 
@@ -63,6 +79,13 @@
             <dl><div><dt>Motor</dt><dd>2,2 L F22C1</dd></div><div><dt>Limite de giro</dt><dd>8.200 rpm</dd></div><div><dt>Torque</dt><dd>162 lb-ft (+6%)</dd></div><div><dt>Peso</dt><dd>1.295 kg</dd></div></dl>
           </article>
         </div>
+        <nav class="actions archive-actions" aria-label="Explore o arquivo">
+          <a class="button primary" href="comparativo.html">Comparar AP1 e AP2</a>
+          <a class="button" href="especificacoes.html">Explorar ficha técnica</a>
+          <a class="button" href="linha-do-tempo.html">Ver linha do tempo</a>
+          <a class="button" href="caderno.html">Montar caderno de leitura</a>
+          <a class="button" href="revisao.html">Revisar o arquivo</a>
+        </nav>
         <details class="references">
           <summary>Mídia da versão anterior</summary>
           <p>Referências externas usadas antes como fundos editoriais. A galeria não carrega mídia de terceiros automaticamente.</p>
@@ -78,21 +101,40 @@
 
     <section class="engineering section" id="engineering" tabindex="-1" aria-labelledby="engineering-title">
       <div class="wrap two-col engineering-grid">
-        <div>
+        <div class="engineering-lead">
           <p class="label accent">02 / Estrutura e dinâmica</p>
           <h2 id="engineering-title">Chassi em X-Bone.</h2>
           <p>A estrutura central alta e rígida compensa a ausência de teto fixo. Ela dá à suspensão independente de braços sobrepostos uma base estável para trabalhar.</p>
           <dl class="quick-specs"><div><dt>Distribuição de peso</dt><dd>50:50</dd></div><div><dt>Diferencial de deslizamento limitado</dt><dd>Torsen</dd></div></dl>
+          <div class="archive-actions"><a class="button" href="engenharia.html">Explorar o esquema por camadas</a></div>
         </div>
-        <div class="terminal" id="terminal">
+        <div class="engineering-chapters">
+          <article class="chapter" data-reveal>
+            <p class="label accent">01 / Estrutura</p>
+            <h3>O túnel central.</h3>
+            <p>O X-Bone dá rigidez à estrutura aberta do roadster, sem depender de um teto fixo.</p>
+          </article>
+          <article class="chapter" data-reveal>
+            <p class="label accent">02 / Suspensão</p>
+            <h3>Braços sobrepostos.</h3>
+            <p>Os braços da suspensão independente trabalham sobre a base rígida do chassi.</p>
+          </article>
+          <article class="chapter" data-reveal>
+            <p class="label accent">03 / Tração</p>
+            <h3>O eixo traseiro.</h3>
+            <p>O diferencial Torsen de deslizamento limitado faz parte do conjunto de tração traseira.</p>
+          </article>
+        <div class="terminal" id="terminal" data-reveal>
           <p class="label">Terminal / Modo simulado</p>
           <h3>Painel de telemetria</h3>
           <p>Veja giros e temperatura em uma simulação local. O painel não recebe dados de um veículo real.</p>
+          <p><a href="laboratorio.html">Abrir laboratório com histórico de amostras</a></p>
           <div class="terminal-actions" hidden>
             <button class="button primary" type="button" data-open-simulator>Abrir simulador</button>
             <button class="button" type="button" data-open-account>Registro em nuvem</button>
           </div>
           <noscript><p>O simulador e o registro em nuvem requerem JavaScript.</p></noscript>
+        </div>
         </div>
       </div>
     </section>
@@ -112,6 +154,7 @@
     <div class="wrap footer-inner">
       <a class="brand" href="#hero"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
       <p>Arquivo independente e simulação de engenharia automotiva.</p>
+      <a href="acessibilidade.html">Acessibilidade</a>
       <a href="#hero">Voltar ao início ↑</a>
     </div>
   </footer>

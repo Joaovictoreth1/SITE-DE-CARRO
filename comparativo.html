@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare AP1 e AP2 sem preencher lacunas do arquivo.">
+  <meta name="theme-color" content="#101013">
+  <title>Comparativo — MotorNews</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/compare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="wrap page-header">
+    <a class="brand" href="s2k_engineering_terminal.html"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
+    <nav class="page-nav" aria-label="Navegação do dossiê">
+      <a href="s2k_engineering_terminal.html">Dossiê</a>
+      <a href="comparativo.html" aria-current="page">Comparativo</a>
+      <a href="especificacoes.html">Ficha técnica</a>
+      <a href="linha-do-tempo.html">Linha do tempo</a>
+      <a href="acessibilidade.html">Acessibilidade</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap page-content" tabindex="-1">
+    <header class="page-lead">
+      <p class="label accent">01 / As duas gerações</p>
+      <h1>Comparativo</h1>
+      <p>Compare AP1 e AP2 sem preencher lacunas do arquivo.</p>
+    </header>
+    <section class="panel worksheet" aria-labelledby="compare-title">
+      <h2 id="compare-title">AP1 × AP2</h2>
+      <p>As informações são as do dossiê. “Não consta” não significa que um equipamento ou uma especificação esteja ausente no veículo.</p>
+      <form class="filter-panel" data-compare hidden>
+        <div>
+          <label for="compare-category">Grupo de especificações</label>
+          <select id="compare-category" name="grupo">
+            <option value="todos">Todos os grupos</option>
+            <option value="motor">Motor</option>
+            <option value="chassi">Chassi e rodas</option>
+          </select>
+        </div>
+        <label class="choice"><input type="checkbox" name="completos"> Só itens com dados nas duas gerações</label>
+        <div class="actions">
+          <button class="button" type="submit">Aplicar filtros</button>
+          <button class="button" type="reset">Limpar filtros</button>
+          <button class="button" type="button" data-print>Imprimir comparativo</button>
+        </div>
+      </form>
+      <p role="status" data-compare-status></p>
+      <table class="compare-table">
+        <caption>Dados de 1999–2003 (AP1) e 2004–2009 (AP2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">AP1</th>
+            <th scope="col">AP2</th>
+            <th scope="col">Leitura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-category="motor">
+            <th scope="row">Motor</th>
+            <td>2,0 L F20C</td>
+            <td>2,2 L F22C1</td>
+            <td>A revisão ampliou a cilindrada.</td>
+          </tr>
+          <tr data-category="motor">
+            <th scope="row">Limite de giro</th>
+            <td>9.000 rpm</td>
+            <td>8.200 rpm</td>
+            <td>O AP1 tem o limite de giro mais alto entre os dois registros.</td>
+          </tr>
+          <tr data-category="motor" data-incomplete>
+            <th scope="row">Potência</th>
+            <td>240 hp / 120 hp/L</td>
+            <td>Não consta</td>
+            <td>Só o AP1 tem potência registrada neste arquivo.</td>
+          </tr>
+          <tr data-category="motor" data-incomplete>
+            <th scope="row">Torque</th>
+            <td>Não consta</td>
+            <td>162 lb-ft (+6%)</td>
+            <td>Só o AP2 tem torque registrado neste arquivo.</td>
+          </tr>
+          <tr data-category="chassi">
+            <th scope="row">Peso</th>
+            <td>1.270 kg</td>
+            <td>1.295 kg</td>
+            <td>O peso registrado do AP2 é 25 kg maior.</td>
+          </tr>
+          <tr data-category="chassi">
+            <th scope="row">Suspensão traseira</th>
+            <td>Resposta rápida</td>
+            <td>Revisada</td>
+            <td>O arquivo descreve a mudança sem quantificar o ajuste.</td>
+          </tr>
+          <tr data-category="chassi" data-incomplete>
+            <th scope="row">Rodas</th>
+            <td>Não consta</td>
+            <td>17 polegadas</td>
+            <td>O tamanho de roda está registrado apenas para AP2.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel route-panel" aria-labelledby="next-title">
+      <h2 id="next-title">Continue a leitura</h2>
+      <p>Na ficha técnica, pesquise por nome, descrição ou valor registrado. Na linha do tempo, leia a origem de cada geração.</p>
+      <div class="actions">
+        <a class="button primary" href="especificacoes.html">Abrir ficha técnica</a>
+        <a class="button" href="linha-do-tempo.html">Ver a linha do tempo</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Arquivo independente do Honda S2000.</p>
+      <a href="s2k_engineering_terminal.html">Voltar ao dossiê</a>
+    </div>
+  </footer>
+</body>
+</html>
