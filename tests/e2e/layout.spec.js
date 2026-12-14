@@ -23,6 +23,22 @@ for (const path of pages) {
   });
 }
 
+test('the hero keeps Honda and S2000 whole and visible at 360px with doubled text', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(home);
+  await doubleType(page);
+  const words = await page.locator('#hero-title .title-line').evaluateAll(lines => lines.map(line => {
+    const range = document.createRange();
+    range.selectNodeContents(line.firstElementChild);
+    const bounds = line.getBoundingClientRect();
+    const fragments = Array.from(range.getClientRects());
+    return [line.textContent, fragments.length, fragments.every(rect => rect.right <= bounds.right + 1)];
+  }));
+  expect(words).toEqual([['Honda', 1, true], ['S2000.', 1, true]]);
+  await fits(page);
+});
+
 test('account and simulator dialogs are accessible, focus-contained and fit enlarged text', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.route('**/assets/cloud.js', route => route.fulfill({
