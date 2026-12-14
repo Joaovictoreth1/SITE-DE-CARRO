@@ -8,8 +8,12 @@ export const proportions = Object.freeze({
 export const angles = Object.freeze({
   front: .52,
   profile: .02,
-  rear: 2.56,
+  rear: -.58,
 });
+
+export function cameraPosition(angle) {
+  return [Math.sin(angle) * 6, 2.65, Math.cos(angle) * 6];
+}
 
 export function bodySections() {
   return [

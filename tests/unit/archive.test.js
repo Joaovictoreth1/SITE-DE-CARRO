@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { parseHTML } from 'linkedom';
 import { fallback, home, key, owner, route, shell } from '../../assets/offline-cache.js';
-import { angles, bodySections, proportions, shellMesh } from '../../assets/roadster-geometry.js';
+import { angles, bodySections, cameraPosition, proportions, shellMesh } from '../../assets/roadster-geometry.js';
 import { parsePreferences } from '../../assets/preferences.js';
 import { matchesCategory, matchesSpec, resultLabel, tokens } from '../../assets/spec-model.js';
 
@@ -116,4 +116,11 @@ test('illustrative geometry is finite, ordered, symmetrical and indexed inside b
     assert(Math.abs(mesh.positions[at + 2] + mesh.positions[at + 32]) < 1e-10);
   }
   assert.equal(new Set(Object.values(angles)).size, 3);
+});
+
+test('front and rear camera presets view opposite ends of the roadster', () => {
+  const [frontX] = cameraPosition(angles.front);
+  const [rearX] = cameraPosition(angles.rear);
+  assert(frontX > 0);
+  assert(rearX < 0);
 });

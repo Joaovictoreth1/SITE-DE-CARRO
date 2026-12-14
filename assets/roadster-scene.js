@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import { angles, proportions, shellMesh } from './roadster-geometry.js';
+import { angles, cameraPosition, proportions, shellMesh } from './roadster-geometry.js';
 
 function material(color, metalness = .18, roughness = .36) {
   return new T.MeshStandardMaterial({ color, metalness, roughness });
@@ -113,7 +113,7 @@ export function mountRoadster(view, canvas, context, onLost) {
     frame = 0;
     const destination = target + pointer;
     angle += (destination - angle) * .18;
-    camera.position.set(Math.sin(angle) * 6, 2.65, Math.cos(angle) * 6);
+    camera.position.set(...cameraPosition(angle));
     camera.lookAt(0, .62, 0);
     renderer.render(world, camera);
     if (Math.abs(destination - angle) > .001) queue();
