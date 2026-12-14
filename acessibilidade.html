@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leia o dossiê com os recursos do seu navegador, sem precisar de uma conta.">
+  <meta name="theme-color" content="#101013">
+  <title>Acessibilidade — MotorNews</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="wrap page-header">
+    <a class="brand" href="s2k_engineering_terminal.html"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
+    <nav class="page-nav" aria-label="Navegação do dossiê">
+      <a href="s2k_engineering_terminal.html">Dossiê</a>
+      <a href="comparativo.html">Comparativo</a>
+      <a href="especificacoes.html">Ficha técnica</a>
+      <a href="linha-do-tempo.html">Linha do tempo</a>
+      <a href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap page-content" tabindex="-1">
+    <header class="page-lead">
+      <p class="label accent">03 / Preferências de leitura</p>
+      <h1>Acessibilidade</h1>
+      <p>Leia o dossiê com os recursos do seu navegador, sem precisar de uma conta.</p>
+    </header>
+    <section class="panel" aria-labelledby="prefs-title">
+      <h2 id="prefs-title">Ajustes de leitura</h2>
+      <form class="filter-panel" data-preferences hidden>
+        <div>
+          <label for="reading-size">Tamanho do texto</label>
+          <select id="reading-size" name="size">
+            <option value="normal">Padrão</option>
+            <option value="large">Ampliado</option>
+          </select>
+        </div>
+        <label class="choice"><input type="checkbox" name="contrast"> Aumentar contraste</label>
+        <label class="choice"><input type="checkbox" name="motion"> Reduzir movimento</label>
+        <div class="actions">
+          <button class="button" type="submit">Aplicar ajustes</button>
+          <button class="button" type="reset">Restaurar padrões</button>
+        </div>
+      </form>
+      <p role="status" data-preferences-status></p>
+      <noscript><p>Sem JavaScript, use o zoom do navegador e as preferências do sistema para ajustar a leitura.</p></noscript>
+    </section>
+    <section class="panel reading-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Como navegar</h2>
+      <dl>
+        <div><dt>Teclado</dt><dd>Use Tab para avançar e Shift+Tab para voltar. No início da página há um atalho para pular ao conteúdo. Escape fecha as janelas do simulador e do registro.</dd></div>
+        <div><dt>Movimento</dt><dd>A preferência de movimento reduzido do sistema prevalece. Nesse modo, a ilustração original ocupa o lugar do modelo 3D.</dd></div>
+        <div><dt>Sem scripts</dt><dd>História, ficha, comparativo e manifesto podem ser lidos sem JavaScript. Os filtros, o simulador e o registro dependem dele.</dd></div>
+        <div><dt>Armazenamento</dt><dd>Os ajustes são locais ao navegador. Se o armazenamento estiver bloqueado, a seleção fica limitada à página atual.</dd></div>
+        <div><dt>Dados</dt><dd>A telemetria é simulada localmente. O registro opcional em nuvem é um fluxo separado que precisa de internet.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Arquivo independente do Honda S2000.</p>
+      <a href="s2k_engineering_terminal.html">Voltar ao dossiê</a>
+    </div>
+  </footer>
+</body>
+</html>

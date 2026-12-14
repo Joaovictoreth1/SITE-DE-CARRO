@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pesquise o arquivo por geração, conjunto mecânico ou valor, sem misturar metas conceituais com dados de produção.">
+  <meta name="theme-color" content="#101013">
+  <title>Ficha técnica — MotorNews</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/specs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="wrap page-header">
+    <a class="brand" href="s2k_engineering_terminal.html"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
+    <nav class="page-nav" aria-label="Navegação do dossiê">
+      <a href="s2k_engineering_terminal.html">Dossiê</a>
+      <a href="comparativo.html">Comparativo</a>
+      <a href="especificacoes.html" aria-current="page">Ficha técnica</a>
+      <a href="linha-do-tempo.html">Linha do tempo</a>
+      <a href="acessibilidade.html">Acessibilidade</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap page-content" tabindex="-1">
+    <header class="page-lead">
+      <p class="label accent">04 / Explorar as especificações</p>
+      <h1>Ficha técnica</h1>
+      <p>Pesquise o arquivo por geração, conjunto mecânico ou valor, sem misturar metas conceituais com dados de produção.</p>
+    </header>
+    <nav aria-label="Grupos da ficha técnica" data-spec-links>
+      <ul class="jump-list">
+        <li><a href="#ap1">AP1</a></li>
+        <li><a href="#ap2">AP2</a></li>
+        <li><a href="#plataforma">Plataforma AP</a></li>
+        <li><a href="#fev">Manifesto F.E.V.</a></li>
+      </ul>
+    </nav>
+    <form class="filter-panel panel" role="search" aria-label="Filtrar ficha técnica" data-spec-filter hidden>
+      <div>
+        <label for="spec-query">Buscar especificação</label>
+        <input id="spec-query" type="search" name="q" maxlength="120" placeholder="Ex.: suspensão, traseira">
+      </div>
+      <div>
+        <label for="spec-group">Grupo</label>
+        <select id="spec-group" name="grupo">
+          <option value="todos">Todos os grupos</option>
+          <option value="motor">Motor e transmissão</option>
+          <option value="chassi">Chassi e dinâmica</option>
+          <option value="conceito">Somente conceito</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="button primary" type="submit">Aplicar busca</button>
+        <button class="button" type="reset">Limpar filtros</button>
+      </div>
+    </form>
+    <p role="status" data-spec-status></p>
+    <div class="spec-groups">
+      <section class="panel spec-group" id="ap1" aria-labelledby="ap1-title" tabindex="-1">
+        <p class="label accent">1999–2003</p>
+        <h2 id="ap1-title">AP1</h2>
+        <dl class="spec-cards">
+          <div data-category="motor">
+            <dt>Motor</dt>
+            <dd><strong>2,0 L F20C</strong><span>Motor aspirado de alta rotação.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Limite de giro</dt>
+            <dd><strong>9.000 rpm</strong><span>Regime máximo indicado no arquivo.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Potência</dt>
+            <dd><strong>240 hp / 120 hp/L</strong><span>Potência nominal e potência por litro.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Peso</dt>
+            <dd><strong>1.270 kg</strong><span>Massa indicada para esta geração.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Suspensão traseira</dt>
+            <dd><strong>Resposta rápida</strong><span>A ênfase do arquivo é a resposta da suspensão traseira.</span></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel spec-group" id="ap2" aria-labelledby="ap2-title" tabindex="-1">
+        <p class="label accent">2004–2009</p>
+        <h2 id="ap2-title">AP2</h2>
+        <dl class="spec-cards">
+          <div data-category="motor">
+            <dt>Motor</dt>
+            <dd><strong>2,2 L F22C1</strong><span>Revisão com mais cilindrada.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Limite de giro</dt>
+            <dd><strong>8.200 rpm</strong><span>Regime máximo indicado no arquivo.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Torque</dt>
+            <dd><strong>162 lb-ft (+6%)</strong><span>Ganho descrito para rotações médias.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Peso</dt>
+            <dd><strong>1.295 kg</strong><span>Massa indicada para esta geração.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Rodas</dt>
+            <dd><strong>17 polegadas</strong><span>Medida apresentada na revisão AP2.</span></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel spec-group" id="plataforma" aria-labelledby="plataforma-title" tabindex="-1">
+        <p class="label accent">Estrutura comum</p>
+        <h2 id="plataforma-title">Plataforma AP</h2>
+        <dl class="spec-cards">
+          <div data-category="chassi">
+            <dt>Chassi</dt>
+            <dd><strong>X-Bone</strong><span>Estrutura central alta e rígida para a carroceria aberta.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Distribuição de peso</dt>
+            <dd><strong>50:50</strong><span>Proporção registrada no capítulo de engenharia.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Suspensão</dt>
+            <dd><strong>Braços sobrepostos</strong><span>Suspensão independente.</span></dd>
+          </div>
+          <div data-category="chassi">
+            <dt>Diferencial</dt>
+            <dd><strong>Torsen</strong><span>Diferencial de deslizamento limitado.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Câmbio</dt>
+            <dd><strong>Manual</strong><span>O arquivo destaca os engates curtos.</span></dd>
+          </div>
+          <div data-category="motor">
+            <dt>Tração</dt>
+            <dd><strong>Traseira</strong><span>Parte da configuração descrita no dossiê.</span></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel spec-group" id="fev" aria-labelledby="fev-title" tabindex="-1">
+        <p class="label accent">Estudo, não veículo de produção</p>
+        <h2 id="fev-title">Manifesto F.E.V.</h2>
+        <dl class="spec-cards">
+          <div data-category="conceito">
+            <dt>Potência de pico</dt>
+            <dd><strong>850 kW</strong><span>Parâmetro-alvo do conceito elétrico.</span></dd>
+          </div>
+          <div data-category="conceito">
+            <dt>Massa estrutural</dt>
+            <dd><strong>&lt; 1.400 kg</strong><span>Meta do manifesto, não valor medido.</span></dd>
+          </div>
+          <div data-category="conceito">
+            <dt>Distribuição de peso</dt>
+            <dd><strong>48:52</strong><span>Proporção-alvo, distinta do S2000 de produção.</span></dd>
+          </div>
+          <div data-category="conceito">
+            <dt>Propulsão</dt>
+            <dd><strong>Dois motores axiais</strong><span>Proposta com vetorização de torque por roda.</span></dd>
+          </div>
+          <div data-category="conceito">
+            <dt>Baterias</dt>
+            <dd><strong>Estado sólido</strong><span>Proposta de instalação próxima ao centro de gravidade.</span></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Arquivo independente do Honda S2000.</p>
+      <a href="s2k_engineering_terminal.html">Voltar ao dossiê</a>
+    </div>
+  </footer>
+</body>
+</html>

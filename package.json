@@ -1,0 +1,19 @@
+{
+  "name": "motornews-dossier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "lint:html": "html-validate *.html",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test",
+    "check": "npm run lint:html && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "axe-core": "4.11.1",
+    "html-validate": "11.29.0",
+    "linkedom": "0.18.12"
+  }
+}

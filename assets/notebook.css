@@ -1,0 +1,65 @@
+.reading-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: end;
+}
+.reading-list {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0 0;
+  list-style: none;
+  padding-inline-start: 0;
+}
+.reading-list:empty {
+  margin: 0;
+}
+.reading-entry {
+  display: grid;
+  gap: .65rem;
+  padding: clamp(.75rem, 3vw, 1.4rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.reading-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 740;
+}
+.reading-note label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 680;
+}
+.reading-note textarea {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  color: var(--ink);
+  font: inherit;
+  background: var(--blue);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  resize: vertical;
+}
+.reading-print {
+  display: none;
+}
+@media print {
+  [data-notebook] {
+    display: none;
+  }
+  .reading-print {
+    display: block;
+  }
+  .reading-print li {
+    margin-block: .65rem;
+    break-inside: avoid;
+  }
+  .reading-print p:last-child {
+    white-space: pre-wrap;
+  }
+}

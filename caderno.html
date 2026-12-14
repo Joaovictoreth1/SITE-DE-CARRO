@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organize a sua leitura do dossiê Honda S2000 e guarde notas no navegador.">
+  <meta name="theme-color" content="#101013">
+  <title>Caderno de leitura — MotorNews</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="assets/notebook.css">
+  <script type="module" src="assets/page.js"></script>
+  <script type="module" src="assets/notebook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="wrap page-header">
+    <a class="brand" href="s2k_engineering_terminal.html"><img src="assets/mark.svg" width="34" height="34" alt="">MotorNews</a>
+    <nav class="page-nav" aria-label="Navegação do caderno">
+      <a href="linha-do-tempo.html">Linha do tempo</a>
+      <a href="especificacoes.html">Ficha técnica</a>
+      <a href="acessibilidade.html">Acessibilidade</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap page-content" tabindex="-1">
+    <header class="page-lead">
+      <p class="label accent">Arquivo / Minha leitura</p>
+      <h1>Caderno de leitura.</h1>
+      <p>Monte uma ordem para explorar o dossiê, marque o que já leu e anote perguntas. Não precisa de conta.</p>
+    </header>
+    <noscript><p>As notas requerem JavaScript. Sem ele, abra o <a href="s2k_engineering_terminal.html">dossiê completo</a> ou leia a <a href="linha-do-tempo.html">linha do tempo</a>.</p></noscript>
+    <section class="panel" data-notebook hidden aria-labelledby="reading-title">
+      <h2 id="reading-title">Sua seleção.</h2>
+      <p>As notas são guardadas apenas neste navegador. Não inclua informações pessoais. A impressão inclui todos os tópicos, mesmo com a lista filtrada.</p>
+      <div class="reading-tools">
+        <form class="filter-panel" data-reading-add>
+          <div>
+            <label for="reading-topic">Escolher tópico</label>
+            <select name="topic" id="reading-topic"></select>
+          </div>
+          <button type="submit" class="button primary">Adicionar tópico</button>
+        </form>
+        <div class="filter-panel">
+          <div>
+            <label for="reading-filter">Ver no caderno</label>
+            <select id="reading-filter">
+              <option value="todos">Todos</option>
+              <option value="pendentes">Pendentes</option>
+              <option value="lidos">Lidos</option>
+            </select>
+          </div>
+          <button type="button" class="button" data-reading-print>Imprimir caderno</button>
+        </div>
+      </div>
+      <p data-reading-progress></p>
+      <p data-reading-status role="status"></p>
+      <p data-reading-empty></p>
+      <ol class="reading-list" data-reading-list></ol>
+    </section>
+    <section class="reading-print" aria-labelledby="print-title">
+      <h2 id="print-title">Seleção e anotações</h2>
+      <ol data-print-list></ol>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>MotorNews / Arquivo independente</p>
+      <a href="s2k_engineering_terminal.html">Voltar ao dossiê</a>
+    </div>
+  </footer>
+  <template id="reading-item">
+    <li class="reading-entry">
+      <div class="reading-heading">
+        <p data-item-group class="label accent"></p>
+        <a href="s2k_engineering_terminal.html">Abrir tópico</a>
+      </div>
+      <label class="choice"><input type="checkbox"><span data-read-label></span></label>
+      <div class="reading-note">
+        <label for="note-template" data-note-label>Nota</label>
+        <textarea id="note-template" rows="3"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="button" data-action="up">Mover para cima</button>
+        <button type="button" class="button" data-action="down">Mover para baixo</button>
+        <button type="button" class="button" data-action="remove">Remover tópico</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,63 @@
+.study-form {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.2rem;
+}
+.study-form button[hidden], .study-review button[hidden] {
+  display: none;
+}
+.study-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.study-form legend {
+  padding-inline: .4rem;
+  color: var(--muted);
+}
+.study-choice {
+  align-items: start;
+  padding: .65rem;
+  gap: .65rem;
+  border-radius: .35rem;
+}
+.study-choice + .study-choice {
+  border-top: 1px solid var(--line);
+}
+.study-choice:has(:checked) {
+  background: var(--paper);
+}
+.study-choice input {
+  margin: .22em 0 0;
+}
+.study-feedback:not([hidden]) {
+  display: grid;
+  gap: .7rem;
+  margin-block-start: .9rem;
+  padding: .95rem;
+  color: var(--ink);
+  border-inline-start: .2rem solid var(--red);
+  background: var(--paper);
+}
+.study-exercise > h2 {
+  margin-block: .65rem;
+}
+.study-review ol {
+  display: grid;
+  gap: .75rem;
+  padding-inline-start: 1.25rem;
+}
+.study-review li p {
+  margin-block: .35rem;
+  color: var(--muted);
+}
+.study-sources dl {
+  display: grid;
+  gap: .75rem;
+  margin-block-start: .75rem;
+}
+.study-sources a {
+  color: var(--red);
+}
