@@ -112,7 +112,7 @@ meter { width: 100%; display: block; accent-color: var(--red); }
   html:not([data-motion="reduce"]) .title-line:last-child > span { animation-delay: .08s; }
   html:not([data-motion="reduce"]) .arrived:not(:focus-within) { animation: chapter-arrives .55s ease-out both; }
   @keyframes title-arrives { from { transform: translateY(105%); } to { transform: translateY(0); } }
-  @keyframes chapter-arrives { from { transform: translateY(.9rem); } to { transform: translateY(0); } }
+  @keyframes chapter-arrives { from { opacity: .65; } to { opacity: 1; } }
 }
 @media (min-width: 61rem) and (min-height: 42rem) {
   .engineering-lead { position: sticky; top: 6.6rem; }

@@ -1,6 +1,54 @@
 import { expect, test } from '@playwright/test';
 import { home, offlineReady } from './support.js';
 
+for (const touch of [false, true]) {
+  test(`the laboratory link keeps its hit target during reveal with ${touch ? 'touch' : 'mouse'}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: touch ? 390 : 1440, height: 900 },
+      hasTouch: touch,
+      reducedMotion: 'no-preference',
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(home);
+      const link = page.getByRole('link', { name: 'Abrir laboratório com histórico de amostras' });
+      const terminal = page.locator('#terminal');
+      await terminal.evaluate(node => {
+        node.addEventListener('animationstart', () => {
+          const animation = node.getAnimations()[0];
+          animation.pause();
+          animation.currentTime = 0;
+        }, { once: true });
+        node.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+      await expect.poll(() => terminal.evaluate(node => node.getAnimations()[0]?.playState)).toBe('paused');
+      const point = await link.evaluate(node => {
+        const rect = node.getClientRects()[node.getClientRects().length - 1];
+        return { x: Math.round(rect.left + rect.width / 2), y: Math.floor(rect.bottom - 2) };
+      });
+      expect(await link.evaluate((node, { x, y }) => node.contains(document.elementFromPoint(x, y)), point)).toBe(true);
+      const session = touch ? await context.newCDPSession(page) : null;
+      if (session) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      } else {
+        await page.mouse.move(point.x, point.y);
+        await page.mouse.down();
+      }
+      await terminal.evaluate(node => node.getAnimations()[0]?.finish());
+      expect(await link.evaluate((node, { x, y }) => node.contains(document.elementFromPoint(x, y)), point)).toBe(true);
+      if (session) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      } else {
+        await page.mouse.up();
+      }
+      await expect(page).toHaveURL(/laboratorio\.html$/);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 test('reads the cached dossier, comparison and simulator without an active connection', async ({ page, context }) => {
   await page.goto(home);
   await offlineReady(page);

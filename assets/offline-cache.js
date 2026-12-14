@@ -1,4 +1,4 @@
-export const version = 'v1';
+export const version = 'v2';
 export const home = 's2k_engineering_terminal.html';
 export const fallback = 'offline.html';
 export const shell = [
